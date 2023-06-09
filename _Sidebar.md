@@ -8,4 +8,4 @@
 - [Examples](https://github.com/cumbof/hdlib/wiki/Examples)
   - [What is the Dollar of Mexico?](https://github.com/cumbof/hdlib/wiki/Examples#what-is-the-dollar-of-mexico)
   - [Supervised Machine Learning Model](https://github.com/cumbof/hdlib/wiki/Examples#supervised-machine-learning-model)
-- [Contributing](https://github.com/cumbof/hdlib/wiki/Contributing)
+- [Support and contributions](https://github.com/cumbof/hdlib/wiki/Support-and-contributions)
