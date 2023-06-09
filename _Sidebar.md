@@ -3,7 +3,7 @@
   - [Installing `hdlib`](https://github.com/cumbof/hdlib/wiki/Getting-started#installing-hdlib)
   - [Dependencies](https://github.com/cumbof/hdlib/wiki/Getting-started#dependencies)
 - [Vector-Symbolic Architectures](https://github.com/cumbof/hdlib/wiki/Vector-Symbolic-Architectures)
-  - [Hyperdimensional Space and Vectors](https://github.com/cumbof/hdlib/wiki/Vector-Symbolic-Architectures#hyperdimensional-space-and-vectors)
+  - [Hyperdimensional Vectors and Space](https://github.com/cumbof/hdlib/wiki/Vector-Symbolic-Architectures#hyperdimensional-vectors-and-space)
   - [Arithmetic operations](https://github.com/cumbof/hdlib/wiki/Vector-Symbolic-Architectures#arithmetic-operations)
 - [Examples](https://github.com/cumbof/hdlib/wiki/Examples)
   - [What is the Dollar of Mexico?](https://github.com/cumbof/hdlib/wiki/Examples#what-is-the-dollar-of-mexico)
