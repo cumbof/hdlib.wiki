@@ -1,6 +1,6 @@
 Welcome to the `hdlib` wiki!
 
-`hdlib` is a Python 3 library for building **Vector-Symbolic Architectures** (a.k.a. **Hyperdimensional Computing**).
+`hdlib` is a Python 3 library for building Vector-Symbolic Architectures (a.k.a. Hyperdimensional Computing).
 
 Here is the table of content:
 
