@@ -1,6 +1,6 @@
 A Vector-Symbolic Architecture is composed of a set of vectors in a high-dimensional space (also called hypervectors) and a set of arithmetic functions to operate and combine vectors for representing complex structures.
 
-### Hyperdimensional Space and Vectors
+### Hyperdimensional Vectors and Space
 
 The package provides two classes, `Vector` and `Space`, implemented in the `hdlib.space` module for building random binary and bipolar vectors and for organising them into a hyperdimensional space.
 
