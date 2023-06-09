@@ -1,0 +1,82 @@
+Here are a few examples built over the `hdlib` library.
+
+### What is the Dollar of Mexico?
+
+Let's try to reproduce the _What is the Dollar of Mexico?_ example from the following paper:
+
+>Kanerva, P., 2010, November. _What we mean when we say "What's the dollar of Mexico?": Prototypes and mapping in concept space._ In 2010 AAAI fall symposium series
+
+Just by simply looking at the question, we can extract different kind of information. We want to determine a _currency_ of a specific _country_. Starting with the information _Dollar_, we know it is the currency of the _USA_, while the _Peso_ is actually the answer to the question which is the _currency_ of _Mexico_.
+
+In order to build a vector-symbolic architecture, all these information must be encoded into `Vector`s in a high-dimensional space. We are going to use random bipolar vector to represent entities:
+
+```python
+from hdlib.space import Vector, Space
+
+space = Space(size=10000, vtype="bipolar")
+
+# Define features and country information
+entities = [
+   "NAM", "MON", "CAP", # Features
+   "USA", "USD", "WDC", # USA
+   "MEX", "PES", "MXC"  # Mexico
+]
+
+# Build a random bipolar vector for each feature and country information
+# Finally, add vectors to the space
+space.bulk_insert(entities)
+```
+
+We can now bind different kind of information together like the vectors called _NAM_ (the name of a country) and _USA_ (The United State of America), _MON_ (the name of a currency) and _USD_ (the US dollar), and _CAP_ (the name of the Capital City) and _WDC_ (Washington DC), and finally collapse all these vectors together by bundling them and producing a single vector representation of the USA.
+
+Adn we can then do the same with information about Mexico.
+
+```python
+# Collapse USA information into a single vector
+# USTATES = [(NAM * USA) + (CAP * WDC) + (MON * DOL)]
+ustates_nam = bind(space.get(names=["NAM"])[0], space.get(names=["USA"])[0]) # Bind NAM with USA
+ustates_cap = bind(space.get(names=["CAP"])[0], space.get(names=["WDC"])[0]) # Bind CAP with WDC
+ustates_mon = bind(space.get(names=["MON"])[0], space.get(names=["DOL"])[0]) # Bind MON with DOL
+ustates = bundle(bundle(ustates_nam, ustates_cap), ustates_mon) # Bundle ustates_nam, ustates_cap, and ustates_mon
+
+# Repeat the last step to encode MEX information in a single vector
+# MEXICO = [(NAM * MEX) + (CAP * MXC) + (MON * PES)]
+mexico_nam = bind(space.get(names=["NAM"])[0], space.get(names=["MEX"])[0]) # Bind NAM with MEX
+mexico_cap = bind(space.get(names=["CAP"])[0], space.get(names=["MXC"])[0]) # Bind CAP with MXC
+mexico_mon = bind(space.get(names=["MON"])[0], space.get(names=["PES"])[0]) # Bind MON with PES
+mexico = bundle(bundle(mexico_nam, mexico_cap), mexico_mon) # Bundle mexico_nam, mexico_cap, and mexico_mon
+```
+
+We can finally bind `ustates` and `mexico` together to build a single vector representation of our relatively complex set of information:
+
+```python
+# F_UM = USTATES * MEXICO
+#      = [(USA * MEX) + (WDC * MXC) + (DOL * PES) + noise]
+f_um = bind(ustates, mexico)
+```
+
+In order to answer the initial question _What it the Dollar of Mexico?_, we can now unbind the vector representation of the entity _DOL_ from _f\_um_ in order to retrieve a vector mostly similar to the vector representation of _PES_:
+
+```python
+# DOL * F_UM = DOL * [(USA * MEX) + (WDC * MXC) + (DOL * PES) + noise]
+#            = [(DOL * USA * MEX) + (DOL * WDC * MXC) + (DOL * DOL * PES) + (DOL * noise)]
+#            = [noise1 + noise2 + PES + noise3]
+#            = [PES + noise4]
+#            ≈ PES
+guess_pes = bind(space.get(names=["DOL"])[0], f_um)
+```
+
+Let's search for the closest vector in the space:
+
+```python
+closest = space.find(guess_pes)
+
+assert closest[0] == "PES"
+```
+
+> **Note:**
+> The same example has been implemented as a unit test in `test/test.py`. You can run all the unit tests by running `python -m unittest test.test` from the root folder of `hdlib`.
+
+### Supervised Machine Learning Model
+
+TBA
