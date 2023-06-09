@@ -4,7 +4,7 @@ Here are a few examples built over the `hdlib` library.
 
 Let's try to reproduce the _What is the Dollar of Mexico?_ example from the following paper:
 
->Kanerva, P., 2010, November. _What we mean when we say "What's the dollar of Mexico?": Prototypes and mapping in concept space._ In 2010 AAAI fall symposium series
+>Kanerva P. _What we mean when we say" What's the dollar of Mexico?": Prototypes and mapping in concept space._ In2010 AAAI fall symposium series 2010 Nov 1.
 
 Just by simply looking at the question, we can extract different kind of information. We want to determine a _currency_ of a specific _country_. Starting with the information _Dollar_, we know it is the currency of the _USA_, while the _Peso_ is actually the answer to the question which is the _currency_ of _Mexico_.
 
@@ -81,4 +81,62 @@ assert closest[0] == "PES"
 
 ### Supervised Machine Learning Model
 
-TBA
+The `hdlib` library also integrates the supervised machine learning model described in the following paper and implemented in the [chopin2](https://github.com/cumbof/chopin2) software:
+
+> Cumbo F, Cappelli E, Weitschek E. _A brain-inspired hyperdimensional computing approach for classifying massive dna methylation data of cancer._ Algorithms. 2020 Sep 17;13(9):233
+
+Starting from an input numerical matrix, considering a space and vector dimensionality of 10,000, and 100 bipolar level vectors, we can easily initialise a supervised classification model built following the hyperdimensional computing paradigm as follow:
+
+```python
+from hdlib.model import Model
+
+model = Model(size=10000, levels=10, vtype="bipolar")
+```
+
+> **Note:**
+> Have a look at the aforementioned scientific paper for an in-depth explanation about what level vectors are and how the classification model is actually built.
+
+We are going to use the `iris` dataset from the `scikit-learn` package that can be installed by typing the following command in your terminal `pip install scikit-learn`:
+
+```python
+from sklearn import datasets
+
+iris = datasets.load_iris()
+
+points = iris.data.tolist()
+classes = irit.target.tolist()
+```
+
+Time to fit the model:
+
+```python
+model.fit(points, classes)
+```
+
+We can then cross-validate the classification model by running the following code:
+
+```python
+# 5-folds cross-validation
+# 10 retraining iterations
+predictions = model.cross_val_predict(points, classes, cv=5, retrain=10)
+```
+
+> **Note:**
+> The retraining process is a quite important step that significantly affects the performances in terms of accuracy of your classification model. Have a look at the _Cumbo F. et al._ paper mentioned above for additional information about the retraining process.
+
+We can then compute the accuracy of each fold-prediction and report the average accuracy. We are going to use the `accuracy_score` function provided by the `sklearn.metrics` for computing the accuracy:
+
+```python
+from sklearn.metrics import accuracy_score
+
+# Collect the accuracy scores computed on each fold
+scores = list()
+
+for y_indices, y_pred in predictions:
+    y_true = [label for position, label in enumerate(classes) if position in y_indices]
+    scores.append(accuracy_score(y_true, y_pred))
+
+print("Accuracy: {:.2f}".format(sum(scores) / len(scores)))
+```
+
+For any additional technical details about the classification model, please refer to the [chopin2](https://github.com/cumbof/chopin2) GitHub repository.
