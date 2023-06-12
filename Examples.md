@@ -104,7 +104,7 @@ from sklearn import datasets
 iris = datasets.load_iris()
 
 points = iris.data.tolist()
-classes = irit.target.tolist()
+classes = iris.target.tolist()
 ```
 
 Time to fit the model:
