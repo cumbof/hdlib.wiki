@@ -140,3 +140,7 @@ print("Accuracy: {:.2f}".format(sum(scores) / len(scores)))
 ```
 
 For any additional technical details about the classification model, please refer to the [chopin2](https://github.com/cumbof/chopin2) GitHub repository.
+
+### Stepwise Feature Selection
+
+TBA
