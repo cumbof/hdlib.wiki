@@ -166,6 +166,14 @@ importance, scores, top_importance = model.stepwise_regression(
 )
 ```
 
-The example above shows how to call the `stepwise_regress` method in order to run the feature selection with a backward variable elimination technique `method="backward"`. Note that every feature selection iteration works by building a `Model` with a specific subset of features in order to evaluate in cross-validation `cv=5` whether the removal of a specific feature affects the accuracy of the model `metric="accuracy"`, and thus assigning an importance score to every feature in the dataset. The method stops running if the accuracy is lower a specific threshold `threshold=0.6`. It can also consider groups of features equally important based on the best accuracy reached in a specific iteration. Suboptimal models are considered if their accuracy is greater than the best accuracy minus its `uncertainty` percentage (1% in this case `uncertainty=1.0`).
+The example above shows how to call the `stepwise_regress` method in order to run the feature selection with a backward variable elimination technique `method="backward"`.
 
-As a result, it produces (i) a `importance` dictionary with the mapping `<feature-importance>`, where the importance is an integer (the lower the better in case of `method="backward"`; the higher the better in case of `method="forward"`), (ii) a score dictionary with a mapping `<importance-score>` with the average accuracy reached in a specific iteration of the feature selection method (the importance number actually corresponds to a specific iteration), and (iii) the top importance.
+Note that every feature selection iteration works by building a `Model` with a specific subset of features in order to evaluate in cross-validation `cv=5` whether the removal of a specific feature affects the accuracy of the model `metric="accuracy"`, and thus assigning an importance score to every feature in the dataset.
+
+The method stops running if the accuracy is lower a specific threshold `threshold=0.6`. It can also consider groups of features equally important based on the best accuracy reached in a specific iteration. Suboptimal models are considered if their accuracy is greater than the best accuracy minus its `uncertainty` percentage (1% in this case `uncertainty=1.0`).
+
+As a result, it produces:
+
+- a `importance` dictionary with the mapping `<feature-importance>`, where the importance is an integer (the lower the better in case of `method="backward"`; the higher the better in case of `method="forward"`);
+- a score dictionary with a mapping `<importance-score>` with the average accuracy reached in a specific iteration of the feature selection method (the importance number actually corresponds to a specific iteration);
+- the top importance
