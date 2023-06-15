@@ -143,4 +143,29 @@ For any additional technical details about the classification model, please refe
 
 ### Stepwise Feature Selection
 
-TBA
+The `Model` class also provides a `stepwise_regression` method for performing a backward variable elimination or a forward variable selection on the input dataset.
+
+The following example shows how to run the feature selection on the same `iris` dataset used in the previous section:
+
+```python
+# Get the set of features
+features = iris.feature_names
+
+# Run the feature selection in backward mode
+importance, scores, top_importance = model.stepwise_regression(
+    points,
+    features,
+    classes,
+    method="backward",
+    cv=5,
+    retrain=5,
+    n_jobs=2,
+    metric="accuracy",
+    threshold=0.6,
+    uncertainty=1.0
+)
+```
+
+The example above shows how to call the `stepwise_regress` method in order to run the feature selection with a backward variable elimination technique `method="backward"`. Note that every feature selection iteration works by building a `Model` with a specific subset of features in order to evaluate in cross-validation `cv=5` whether the removal of a specific feature affects the accuracy of the model `metric="accuracy"`, and thus assigning an importance score to every feature in the dataset. The method stops running if the accuracy is lower a specific threshold `threshold=0.6`. It can also consider groups of features equally important based on the best accuracy reached in a specific iteration. Suboptimal models are considered if their accuracy is greater than the best accuracy minus its `uncertainty` percentage (1% in this case `uncertainty=1.0`).
+
+As a result, it produces (i) a `importance` dictionary with the mapping `<feature-importance>`, where the importance is an integer (the lower the better in case of `method="backward"`; the higher the better in case of `method="forward"`), (ii) a score dictionary with a mapping `<importance-score>` with the average accuracy reached in a specific iteration of the feature selection method (the importance number actually corresponds to a specific iteration), and (iii) the top importance.
