@@ -141,6 +141,9 @@ print("Accuracy: {:.2f}".format(sum(scores) / len(scores)))
 
 For any additional technical details about the classification model, please refer to the [chopin2](https://github.com/cumbof/chopin2) GitHub repository.
 
+> **Note:**
+> A version of [chopin2](https://github.com/cumbof/chopin2) that makes use of `hdlib` for building the supervised classification model is provided under the [examples](https://github.com/cumbof/hdlib/tree/main/examples) folder of the `hdlib` repository.
+
 ### Stepwise Feature Selection
 
 The `Model` class also provides a `stepwise_regression` method for performing a backward variable elimination or a forward variable selection on the input dataset.
