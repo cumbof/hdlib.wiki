@@ -18,7 +18,7 @@ space = Space(size=10000, vtype="bipolar")
 # Define features and country information
 entities = [
    "NAM", "MON", "CAP", # Features
-   "USA", "USD", "WDC", # USA
+   "USA", "DOL", "WDC", # USA
    "MEX", "PES", "MXC"  # Mexico
 ]
 
@@ -29,11 +29,13 @@ space.bulk_insert(entities)
 
 Note that we also defined the _Capital City_ information for both the USA and Mexico complex entities just to make the process of information retrieval (see the unbind operation at the end of this example) a bit more tricky.
 
-We can now bind different kind of information together like the vectors called _NAM_ (the name of a country) and _USA_ (The United State of America), _MON_ (the name of a currency) and _USD_ (the US dollar), and _CAP_ (the name of the Capital City) and _WDC_ (Washington DC), and finally collapse all these vectors together by bundling them and producing a single vector representation of the USA.
+We can now bind different kind of information together like the vectors called _NAM_ (the name of a country) and _USA_ (The United State of America), _MON_ (the name of a currency) and _DOL_ (the US dollar), and _CAP_ (the name of the Capital City) and _WDC_ (Washington DC), and finally collapse all these vectors together by bundling them and producing a single vector representation of the USA.
 
 And we can then do the same with information about Mexico.
 
 ```python
+from hdlib.arithmetic import bind, bundle
+
 # Collapse USA information into a single vector
 # USTATES = [(NAM * USA) + (CAP * WDC) + (MON * DOL)]
 ustates_nam = bind(space.get(names=["NAM"])[0], space.get(names=["USA"])[0]) # Bind NAM with USA
