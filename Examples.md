@@ -134,7 +134,7 @@ from sklearn.metrics import accuracy_score
 # Collect the accuracy scores computed on each fold
 scores = list()
 
-for y_indices, y_pred, _ in predictions:
+for y_indices, y_pred, _, _ in predictions:
     y_true = [label for position, label in enumerate(classes) if position in y_indices]
     scores.append(accuracy_score(y_true, y_pred))
 
