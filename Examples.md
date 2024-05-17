@@ -157,7 +157,7 @@ The following example shows how to run the feature selection on the same `iris` 
 features = iris.feature_names
 
 # Run the feature selection in backward mode
-importance, scores, top_importance = model.stepwise_regression(
+importance, scores, top_importance, count_models = model.stepwise_regression(
     points,
     features,
     classes,
@@ -181,4 +181,5 @@ As a result, it produces:
 
 - a `importance` dictionary with the mapping `<feature-importance>`, where the importance is an integer (the lower the better in case of `method="backward"`; the higher the better in case of `method="forward"`);
 - a score dictionary with a mapping `<importance-score>` with the average accuracy reached in a specific iteration of the feature selection method (the importance number actually corresponds to a specific iteration);
-- the top importance
+- the top feature importance;
+- and the total amount of models generated during the backward or forward variable elimination process.
