@@ -11,7 +11,7 @@ Just by simply looking at the question, we can extract different kind of informa
 In order to build a vector-symbolic architecture, all these information must be encoded into `Vector`s in a high-dimensional space. We are going to use random bipolar vector to represent entities:
 
 ```python
-from hdlib.space import Vector, Space
+from hdlib import Vector, Space
 
 space = Space(size=10000, vtype="bipolar")
 
@@ -81,7 +81,7 @@ assert closest[0] == "PES"
 > **Note:**
 > The same example has been implemented as a unit test in `test/test.py`. You can run all the unit tests by running `python -m unittest test.test` from the root folder of `hdlib`.
 
-### Supervised Machine Learning Model
+### Classification Model
 
 The `hdlib` library also integrates the supervised machine learning model described in the following paper and implemented in the [chopin2](https://github.com/cumbof/chopin2) software:
 
@@ -90,9 +90,9 @@ The `hdlib` library also integrates the supervised machine learning model descri
 Starting from an input numerical matrix, considering a space and vector dimensionality of 10,000, and 100 bipolar level vectors, we can easily initialise a supervised classification model built following the hyperdimensional computing paradigm as follow:
 
 ```python
-from hdlib.model import Model
+from hdlib.model import ClassificationModel
 
-model = Model(size=10000, levels=10, vtype="bipolar")
+model = ClassificationModel(size=10000, levels=10, vtype="bipolar")
 ```
 
 > **Note:**
@@ -148,7 +148,7 @@ For any additional technical details about the classification model, please refe
 
 ### Stepwise Feature Selection
 
-The `Model` class also provides a `stepwise_regression` method for performing a backward variable elimination or a forward variable selection on the input dataset.
+The `ClassificationModel ` class also provides a `stepwise_regression` method for performing a backward variable elimination or a forward variable selection on the input dataset.
 
 The following example shows how to run the feature selection on the same `iris` dataset used in the previous section:
 
@@ -183,3 +183,15 @@ As a result, it produces:
 - a score dictionary with a mapping `<importance-score>` with the average accuracy reached in a specific iteration of the feature selection method (the importance number actually corresponds to a specific iteration);
 - the top feature importance;
 - and the total amount of models generated during the backward or forward variable elimination process.
+
+### Graph Encoding
+
+TBD
+
+### Regression Model
+
+TBD
+
+### Clustering
+
+TBD
